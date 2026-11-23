@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
 
     <PropertyGroup>
-        <TargetFrameworks>net10.0-android;</TargetFrameworks>
+        <TargetFrameworks>net10.0-android</TargetFrameworks>
         <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.26100.0</TargetFrameworks>
         <!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
         <!-- <TargetFrameworks>$(TargetFrameworks);net10.0-tizen</TargetFrameworks> -->
@@ -31,9 +31,13 @@
         <!-- Versions -->
         <ApplicationDisplayVersion>1.1.18</ApplicationDisplayVersion>
         <ApplicationVersion>18</ApplicationVersion>
+        <PackageVersion>1.1.18</PackageVersion>
 
         <!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
         <WindowsPackageType>MSIX</WindowsPackageType>
+        <RuntimeIdentifiers Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">win-x64;win-x86;win-arm64</RuntimeIdentifiers>
+        <RuntimeIdentifier Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">win-x64</RuntimeIdentifier>
+        <PlatformTarget Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">x64</PlatformTarget>
 
         <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
         <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
@@ -51,6 +55,7 @@
         <AppxSymbolPackageEnabled>False</AppxSymbolPackageEnabled>
         <GenerateTestArtifacts>True</GenerateTestArtifacts>
         <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
+        <Platforms>AnyCPU;x64</Platforms>
     </PropertyGroup>
 
     <ItemGroup>
@@ -72,6 +77,20 @@
     </ItemGroup>
 
     <ItemGroup>
+      <AndroidJavaSource Remove="Resources\RecursosTienda\**" />
+      <AndroidLibrary Remove="Resources\RecursosTienda\**" />
+      <AndroidNativeLibrary Remove="Resources\RecursosTienda\**" />
+      <AndroidResource Remove="Resources\RecursosTienda\**" />
+      <Compile Remove="Resources\RecursosTienda\**" />
+      <Content Remove="Resources\RecursosTienda\**" />
+      <EmbeddedResource Remove="Resources\RecursosTienda\**" />
+      <JavaSourceJar Remove="Resources\RecursosTienda\**" />
+      <None Remove="Resources\RecursosTienda\**" />
+      <ProguardConfiguration Remove="Resources\RecursosTienda\**" />
+      <TransformFile Remove="Resources\RecursosTienda\**" />
+    </ItemGroup>
+
+    <ItemGroup>
       <None Remove="Platforms\Windows\Images\AppIcon.png" />
       <None Remove="Platforms\Windows\Images\LargeTile.png" />
       <None Remove="Platforms\Windows\Images\MediumTile.png" />
@@ -79,69 +98,6 @@
       <None Remove="Platforms\Windows\Images\SmallTile.png" />
       <None Remove="Platforms\Windows\Images\SplashScreen.png" />
       <None Remove="Platforms\Windows\Images\WideTile.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.altform-lightunplated_targetsize-16.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.altform-lightunplated_targetsize-24.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.altform-lightunplated_targetsize-256.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.altform-lightunplated_targetsize-32.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.altform-lightunplated_targetsize-48.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.altform-unplated_targetsize-16.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.altform-unplated_targetsize-24.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.altform-unplated_targetsize-256.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.altform-unplated_targetsize-32.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.altform-unplated_targetsize-48.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.scale-100.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.scale-125.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.scale-150.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.scale-200.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.scale-400.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.targetsize-16.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.targetsize-24.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.targetsize-256.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.targetsize-32.png" />
-      <None Remove="Resources\RecursosTienda\AppIcon.targetsize-48.png" />
-      <None Remove="Resources\RecursosTienda\BadgeLogo.scale-100.png" />
-      <None Remove="Resources\RecursosTienda\BadgeLogo.scale-125.png" />
-      <None Remove="Resources\RecursosTienda\BadgeLogo.scale-150.png" />
-      <None Remove="Resources\RecursosTienda\BadgeLogo.scale-200.png" />
-      <None Remove="Resources\RecursosTienda\BadgeLogo.scale-400.png" />
-      <None Remove="Resources\RecursosTienda\LargeTile.png" />
-      <None Remove="Resources\RecursosTienda\LargeTile.scale-100.png" />
-      <None Remove="Resources\RecursosTienda\LargeTile.scale-125.png" />
-      <None Remove="Resources\RecursosTienda\LargeTile.scale-150.png" />
-      <None Remove="Resources\RecursosTienda\LargeTile.scale-200.png" />
-      <None Remove="Resources\RecursosTienda\LargeTile.scale-400.png" />
-      <None Remove="Resources\RecursosTienda\MediumTile.png" />
-      <None Remove="Resources\RecursosTienda\MediumTile.scale-100.png" />
-      <None Remove="Resources\RecursosTienda\MediumTile.scale-125.png" />
-      <None Remove="Resources\RecursosTienda\MediumTile.scale-150.png" />
-      <None Remove="Resources\RecursosTienda\MediumTile.scale-200.png" />
-      <None Remove="Resources\RecursosTienda\MediumTile.scale-400.png" />
-      <None Remove="Resources\RecursosTienda\PackageLogo.png" />
-      <None Remove="Resources\RecursosTienda\PackageLogo.scale-100.png" />
-      <None Remove="Resources\RecursosTienda\PackageLogo.scale-125.png" />
-      <None Remove="Resources\RecursosTienda\PackageLogo.scale-150.png" />
-      <None Remove="Resources\RecursosTienda\PackageLogo.scale-200.png" />
-      <None Remove="Resources\RecursosTienda\PackageLogo.scale-400.png" />
-      <None Remove="Resources\RecursosTienda\SmallTile.png" />
-      <None Remove="Resources\RecursosTienda\SmallTile.scale-100.png" />
-      <None Remove="Resources\RecursosTienda\SmallTile.scale-125.png" />
-      <None Remove="Resources\RecursosTienda\SmallTile.scale-150.png" />
-      <None Remove="Resources\RecursosTienda\SmallTile.scale-200.png" />
-      <None Remove="Resources\RecursosTienda\SmallTile.scale-400.png" />
-      <None Remove="Resources\RecursosTienda\SplashScreen.png" />
-      <None Remove="Resources\RecursosTienda\SplashScreen.scale-100.png" />
-      <None Remove="Resources\RecursosTienda\SplashScreen.scale-125.png" />
-      <None Remove="Resources\RecursosTienda\SplashScreen.scale-150.png" />
-      <None Remove="Resources\RecursosTienda\SplashScreen.scale-200.png" />
-      <None Remove="Resources\RecursosTienda\SplashScreen.scale-400.png" />
-      <None Remove="Resources\RecursosTienda\telescopio-espacial.png" />
-      <None Remove="Resources\RecursosTienda\WideTile.png" />
-      <None Remove="Resources\RecursosTienda\WideTile.scale-100.png" />
-      <None Remove="Resources\RecursosTienda\WideTile.scale-125.png" />
-      <None Remove="Resources\RecursosTienda\WideTile.scale-150.png" />
-      <None Remove="Resources\RecursosTienda\WideTile.scale-200.png" />
-      <None Remove="Resources\RecursosTienda\WideTile.scale-400.png" />
     </ItemGroup>
 
     <ItemGroup>
@@ -166,207 +122,18 @@
       <Content Include="Platforms\Windows\Images\WideTile.png">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.altform-lightunplated_targetsize-16.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.altform-lightunplated_targetsize-24.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.altform-lightunplated_targetsize-256.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.altform-lightunplated_targetsize-32.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.altform-lightunplated_targetsize-48.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.altform-unplated_targetsize-16.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.altform-unplated_targetsize-24.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.altform-unplated_targetsize-256.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.altform-unplated_targetsize-32.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.altform-unplated_targetsize-48.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.scale-100.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.scale-125.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.scale-150.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.scale-200.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.scale-400.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.targetsize-16.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.targetsize-24.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.targetsize-256.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.targetsize-32.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\AppIcon.targetsize-48.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\BadgeLogo.scale-100.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\BadgeLogo.scale-125.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\BadgeLogo.scale-150.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\BadgeLogo.scale-200.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\BadgeLogo.scale-400.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\LargeTile.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\LargeTile.scale-100.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\LargeTile.scale-125.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\LargeTile.scale-150.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\LargeTile.scale-200.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\LargeTile.scale-400.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\MediumTile.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\MediumTile.scale-100.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\MediumTile.scale-125.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\MediumTile.scale-150.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\MediumTile.scale-200.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\MediumTile.scale-400.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\PackageLogo.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\PackageLogo.scale-100.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\PackageLogo.scale-125.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\PackageLogo.scale-150.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\PackageLogo.scale-200.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\PackageLogo.scale-400.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\SmallTile.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\SmallTile.scale-100.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\SmallTile.scale-125.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\SmallTile.scale-150.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\SmallTile.scale-200.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\SmallTile.scale-400.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\SplashScreen.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\SplashScreen.scale-100.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\SplashScreen.scale-125.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\SplashScreen.scale-150.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\SplashScreen.scale-200.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\SplashScreen.scale-400.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\telescopio-espacial.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\WideTile.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\WideTile.scale-100.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\WideTile.scale-125.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\WideTile.scale-150.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\WideTile.scale-200.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="Resources\RecursosTienda\WideTile.scale-400.png">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="CommunityToolkit.Maui" Version="15.0.1" />
-        <PackageReference Include="CommunityToolkit.Maui.Maps" Version="4.0.0" />
-        <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.120" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="10.0.120" />
-        <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.14" />
-        <PackageReference Include="MudBlazor" Version="9.12.0" />
+        <PackageReference Include="CommunityToolkit.Maui" Version="16.0.0" />
+        <PackageReference Include="CommunityToolkit.Maui.Maps" Version="5.0.0" />
+        <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.130" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="10.0.130" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.15" />
+        <PackageReference Include="MudBlazor" Version="9.14.0" />
         <PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
-        <PackageReference Include="System.Windows.Extensions" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.14" />
+        <PackageReference Include="System.Windows.Extensions" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.15" />
     </ItemGroup>
 
     <ItemGroup>

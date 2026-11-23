@@ -8,7 +8,7 @@
 
 	<Identity Name="64068EstebanBenito.TiempoUbicacin"
 			  Publisher="CN=861769EB-74FC-4B39-BFED-DFA2CEF5D924"
-			  Version="1.1.20.0" />
+			  Version="1.1.22.0" />
 
 	<mp:PhoneIdentity PhoneProductId="cd10cae3-4aef-4944-8502-559f5b6faeaf"
 					  PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
@@ -16,7 +16,7 @@
 	<Properties>
 		<DisplayName>Tiempo &amp; Ubicación</DisplayName>
 		<PublisherDisplayName>AppsWP</PublisherDisplayName>
-		<Logo>Resources\RecursosTienda\PackageLogo.png</Logo>
+		<Logo>Platforms\Windows\Images\PackageLogo.png</Logo>
 	</Properties>
 
 	<Dependencies>
@@ -40,15 +40,13 @@
 				DisplayName="Tiempo &amp; Ubicación"
 				Description="Obten todos los datos para poner en estación tu telescopio."
 				BackgroundColor="transparent"
-				Square150x150Logo="Resources\RecursosTienda\MediumTile.png"
-				Square44x44Logo="Resources\RecursosTienda\AppIcon.png">
+				Square150x150Logo="Platforms\Windows\Images\MediumTile.png"
+				Square44x44Logo="Platforms\Windows\Images\AppIcon.png">
 				<uap:DefaultTile
-					Square71x71Logo="Resources\RecursosTienda\SmallTile.png"
-					Wide310x150Logo="Resources\RecursosTienda\WideTile.png"
-					Square310x310Logo="Resources\RecursosTienda\LargeTile.png"/>
-				<uap:SplashScreen Image="Resources\RecursosTienda\SplashScreen.png"/>
-				<uap:LockScreen BadgeLogo="Resources\RecursosTienda\BadgeLogo.png"
-								Notification="badgeAndTileText"/>
+					Square71x71Logo="Platforms\Windows\Images\SmallTile.png"
+					Wide310x150Logo="Platforms\Windows\Images\WideTile.png"
+					Square310x310Logo="Platforms\Windows\Images\LargeTile.png"/>
+				<uap:SplashScreen Image="Platforms\Windows\Images\SplashScreen.png"/>
 			</uap:VisualElements>
 		</Application>
 	</Applications>
