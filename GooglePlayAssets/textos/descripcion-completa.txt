@@ -1,0 +1,22 @@
+Tiempo & Ubicación ofrece información local y geográfica de forma clara y práctica.
+
+Consulta la fecha y hora actual, la hora UTC, el desfase respecto a tu zona horaria y si estás utilizando horario estándar o de ahorro de luz (DST).
+
+Obtén tu ubicación GPS, las coordenadas en formato decimal o DMS, el nombre del lugar mediante geocodificación y consulta tu posición en un mapa. Guarda los registros en el historial local y comparte o exporta tus datos.
+
+Funciones principales:
+• Hora local y UTC en tiempo real
+• Fecha, zona horaria y estado DST
+• Ubicación GPS y nombre del lugar
+• Latitud y longitud
+• Mapa integrado con Google Maps u OpenStreetMap
+• Histórico local en SQLite
+• Edición y eliminación de registros
+• Compartir información de ubicación
+• Copia de seguridad y restauración de la base de datos
+• Tema claro y tema oscuro
+• Intervalos de actualización configurables
+
+La app solicita permiso de ubicación para mostrar tu posición actual y guardar coordenadas cuando tú decidas. El historial se guarda localmente en el dispositivo.
+
+Desarrollada por Esteban Benito.

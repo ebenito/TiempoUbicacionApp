@@ -1,0 +1,22 @@
+GENERACIÓN DEL AAB PARA GOOGLE PLAY
+
+Google Play exige un Android App Bundle (AAB) firmado con una clave de subida segura.
+
+Antes de publicar:
+1. Crear o conservar la clave de subida de Play App Signing.
+2. Configurar AndroidSigningKeyStore en las propiedades de publicación.
+3. No subir contraseñas ni archivos .keystore al repositorio.
+4. Ejecutar:
+   dotnet publish TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net10.0-android -c Release -p:AndroidPackageFormat=aab
+
+El artefacto suele quedar en:
+TiempoUbicacionApp/bin/Release/net10.0-android/publish/
+
+Verificar:
+• ApplicationId: com.tubkala.tiempoubicacionapp
+• versionName: 1.1.22
+• versionCode: 22
+• package AAB firmado
+• instalación en dispositivo/emulador limpio
+
+Nota: no se ha generado ni comprometido ninguna clave de firma en esta revisión.

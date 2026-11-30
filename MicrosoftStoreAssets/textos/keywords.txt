@@ -1,0 +1,1 @@
+hora, utc, gps, ubicación, mapa, coordenadas, dst, zona horaria, backup, telescopio

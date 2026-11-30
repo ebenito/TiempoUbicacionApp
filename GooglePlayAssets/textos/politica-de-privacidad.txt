@@ -1,0 +1,39 @@
+POLÍTICA DE PRIVACIDAD DE TIEMPO & UBICACIÓN
+
+Última actualización: 30 de noviembre de 2026
+
+Responsable
+Esteban Benito
+Correo de contacto: info@tubkala.com
+
+Información que recoge la aplicación
+Tiempo & Ubicación puede solicitar acceso a la ubicación precisa o aproximada del dispositivo. La ubicación se utiliza para mostrar hora, coordenadas, zona horaria, nombre del lugar y mapa.
+
+La aplicación guarda en el dispositivo, mediante SQLite, los registros que el usuario selecciona guardar: fecha, hora local, hora UTC, ubicación, coordenadas y datos relacionados.
+
+La aplicación utiliza preferencias locales para recordar ajustes como tema, intervalo de actualización y proveedor de mapas.
+
+Uso y tratamiento
+Los datos permanecen en el almacenamiento local de la aplicación salvo que el usuario los comparta, exporte o copie por sí mismo. No se vende información a terceros.
+
+Servicios de terceros
+Cuando se utiliza el mapa o la geocodificación pueden producirse solicitudes a proveedores externos, como OpenStreetMap, Google Maps o Nominatim. Esos proveedores pueden recibir la dirección IP y las coordenadas necesarias para responder. Consulta sus propias políticas de privacidad.
+
+Permisos
+• Ubicación precisa o aproximada: para determinar la posición actual.
+• Internet y estado de red: para cargar mapas y realizar geocodificación.
+
+Conservación y eliminación
+Los datos del historial se conservan hasta que el usuario los elimina o desinstala la aplicación. El usuario puede borrar registros desde el histórico o desinstalar la app para eliminar sus datos locales.
+
+Seguridad
+La información se almacena en el área de datos privada de la aplicación. Las funciones de backup permiten al usuario compartir una copia de seguridad voluntariamente.
+
+Menores
+La aplicación no está dirigida específicamente a menores y no recoge datos personales de forma deliberada.
+
+Cambios
+Esta política podrá actualizarse para reflejar cambios en la app. Se indicará la fecha de última actualización.
+
+Contacto
+Para cualquier pregunta: info@tubkala.com

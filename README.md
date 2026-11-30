@@ -5,7 +5,7 @@ App **.NET MAUI + Blazor Hybrid** para **Windows (MSIX)** y **Android** que mues
 - Fecha y hora local / UTC
 - Zona horaria actual (estándar o ahorro de luz)
 - Ubicación GPS (latitud, longitud, nombre del lugar)
-- Mapa embebido (Google Maps iframe)
+- Mapas sin API key: Google Maps u OpenStreetMap según configuración
 - Guarda historial en SQLite
 - Comparte datos por apps (WhatsApp, Gmail...)
 - Menú con Histórico y Acerca de

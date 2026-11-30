@@ -5,6 +5,10 @@ VisualStudioVersion = 18.0.11205.157
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TiempoUbicacionApp", "TiempoUbicacionApp\TiempoUbicacionApp.csproj", "{BEA08842-E2B0-49DA-A968-9C5B17FCCB0A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TiempoUbicacionApp.Tests", "TiempoUbicacionApp.Tests\TiempoUbicacionApp.Tests.csproj", "{84F558A8-E664-A50B-7FD5-4C58E4C265A0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TiempoUbicacionApp.Core", "TiempoUbicacionApp.Core\TiempoUbicacionApp.Core.csproj", "{08667A6D-8542-29E4-959A-E5D6119B54DB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,6 +28,22 @@ Global
 		{BEA08842-E2B0-49DA-A968-9C5B17FCCB0A}.Release|x64.ActiveCfg = Release|x64
 		{BEA08842-E2B0-49DA-A968-9C5B17FCCB0A}.Release|x64.Build.0 = Release|x64
 		{BEA08842-E2B0-49DA-A968-9C5B17FCCB0A}.Release|x64.Deploy.0 = Release|x64
+		{84F558A8-E664-A50B-7FD5-4C58E4C265A0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{84F558A8-E664-A50B-7FD5-4C58E4C265A0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{84F558A8-E664-A50B-7FD5-4C58E4C265A0}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{84F558A8-E664-A50B-7FD5-4C58E4C265A0}.Debug|x64.Build.0 = Debug|Any CPU
+		{84F558A8-E664-A50B-7FD5-4C58E4C265A0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{84F558A8-E664-A50B-7FD5-4C58E4C265A0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{84F558A8-E664-A50B-7FD5-4C58E4C265A0}.Release|x64.ActiveCfg = Release|Any CPU
+		{84F558A8-E664-A50B-7FD5-4C58E4C265A0}.Release|x64.Build.0 = Release|Any CPU
+		{08667A6D-8542-29E4-959A-E5D6119B54DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{08667A6D-8542-29E4-959A-E5D6119B54DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{08667A6D-8542-29E4-959A-E5D6119B54DB}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{08667A6D-8542-29E4-959A-E5D6119B54DB}.Debug|x64.Build.0 = Debug|Any CPU
+		{08667A6D-8542-29E4-959A-E5D6119B54DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{08667A6D-8542-29E4-959A-E5D6119B54DB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{08667A6D-8542-29E4-959A-E5D6119B54DB}.Release|x64.ActiveCfg = Release|Any CPU
+		{08667A6D-8542-29E4-959A-E5D6119B54DB}.Release|x64.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

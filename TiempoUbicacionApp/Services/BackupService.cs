@@ -147,9 +147,12 @@ namespace TiempoUbicacionApp.Services
                     var message = new EmailMessage
                     {
                         Subject = "Backup de BD TiempoUbicacionApp",
-                        Body = "Adjunto el archivo de la base de datos."
+                        Body = "Adjunto el archivo de la base de datos.",
+                        Attachments = new List<EmailAttachment>
+                        {
+                            new EmailAttachment(dbPath)
+                        }
                     };
-                    message.Attachments.Add(new EmailAttachment(dbPath));
                     await Email.Default.ComposeAsync(message);
                 }
             }

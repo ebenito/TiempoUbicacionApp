@@ -73,8 +73,10 @@ namespace TiempoUbicacionApp.Services
                 string? installer = null;
                 if (Android.OS.Build.VERSION.SdkInt >= Android.OS.BuildVersionCodes.R)
                 {
+#pragma warning disable CA1416
                     var info = pm?.GetInstallSourceInfo(pkgName);
                     installer = info?.InstallingPackageName;
+#pragma warning restore CA1416
                 }
                 else
                 {
@@ -113,9 +115,7 @@ namespace TiempoUbicacionApp.Services
 
             if (DeviceInfo.Current.Platform == DevicePlatform.Android)
             {
-                return androidStore == AndroidStore.Amazon
-                    ? "amzn://apps/android?asin=XXXXXXXXXX"       // sustituir por ASIN real
-                    : "market://details?id=com.tubkala.tiempoubicacionapp";
+                return "market://details?id=com.tubkala.tiempoubicacionapp";
             }
 
             // Fallback web

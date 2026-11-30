@@ -10,9 +10,6 @@ jobs:
   build:
     runs-on: windows-latest
 
-    env:
-      MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

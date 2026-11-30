@@ -1,0 +1,12 @@
+Datos para Microsoft Partner Center
+
+Nombre del producto: Tiempo & Ubicación
+Editor visible: AppsWP
+Versión de manifiesto: 1.1.22.0
+Application ID: com.tubkala.tiempoubicacionapp
+SO objetivo: Windows Desktop / Universal
+Clasificación sugerida: Productividad o Utilidades
+Precio sugerido: Gratis
+Sitio web: https://github.com/ebenito/TiempoUbicacionApp
+Soporte: info@tubkala.com
+Store ID público (según About): 9NR9DNFKM0PC

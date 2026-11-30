@@ -1,0 +1,1 @@
+Hora local/UTC, ubicación GPS, mapa y respaldo del historial en una sola app.

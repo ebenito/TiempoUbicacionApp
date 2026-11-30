@@ -1,0 +1,11 @@
+Categoría sugerida: Herramientas
+Tipo: Aplicación
+Público objetivo: Adultos, sujeto a la revisión del cuestionario
+Anuncios: No
+Compras dentro de la app: No
+Precio: Gratis
+Versión actual: 1.1.22
+VersionCode: 22
+Package name: com.tubkala.tiempoubicacionapp
+Correo de soporte: info@tubkala.com
+Sitio: https://github.com/ebenito/TiempoUbicacionApp

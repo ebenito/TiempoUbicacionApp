@@ -1,0 +1,23 @@
+ACTIVOS GENERADOS
+
+imagenes/icono-512.png — 512 x 512 PNG
+imagenes/grafico-destacado-1024x500.png — 1024 x 500 PNG
+imagenes/captura-01-principal-1080x1920.png — 1080 x 1920 PNG
+imagenes/captura-02-historico-1080x1920.png — 1080 x 1920 PNG
+imagenes/captura-03-configuracion-1080x1920.png — 1080 x 1920 PNG
+
+textos/titulo.txt
+textos/descripcion-corta.txt
+textos/descripcion-completa.txt
+textos/politica-de-privacidad.txt
+textos/checklist-publicacion.txt
+textos/etiquetas.txt
+textos/inventario-activos.txt
+
+data-safety/declaracion.txt
+
+html/icono-512.html
+html/grafico-destacado.html
+html/captura-01-principal.html
+html/captura-02-historico.html
+html/captura-03-configuracion.html

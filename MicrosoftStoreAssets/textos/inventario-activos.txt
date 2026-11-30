@@ -1,0 +1,26 @@
+IMÁGENES GENERADAS
+
+imagenes/hero-1920x1080.png — 1920 x 1080
+imagenes/captura-windows-01-1366x768.png — 1366 x 768
+imagenes/captura-windows-02-1366x768.png — 1366 x 768
+imagenes/captura-windows-03-1366x768.png — 1366 x 768
+imagenes/appicon-origen.png — recurso base Windows
+imagenes/packagelogo-origen.png — recurso base Windows
+
+TEXTOS CREADOS
+
+textos/nombre-producto.txt
+textos/descripcion-corta.txt
+textos/descripcion-completa.txt
+textos/novedades-version.txt
+textos/keywords.txt
+textos/categoria-y-ficha.txt
+textos/checklist-publicacion.txt
+textos/inventario-activos.txt
+
+PLANTILLAS HTML
+
+html/hero-1920x1080.html
+html/captura-windows-01-1366x768.html
+html/captura-windows-02-1366x768.html
+html/captura-windows-03-1366x768.html

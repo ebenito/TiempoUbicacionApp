@@ -1,0 +1,29 @@
+CHECKLIST GOOGLE PLAY
+
+Antes de subir:
+[ ] Publicar la política de privacidad en una URL HTTPS pública.
+[ ] Crear la cuenta de desarrollador y completar verificación.
+[ ] Crear la aplicación en Play Console con nombre Tiempo & Ubicación.
+[ ] Seleccionar categoría Herramientas o Viajes y local.
+[ ] Declarar que no contiene anuncios.
+[ ] Completar seguridad de datos con ubicación, almacenamiento local y terceros de mapas.
+[ ] Completar público objetivo y cuestionario de contenido.
+[ ] Añadir correo de soporte info@tubkala.com.
+[ ] Añadir sitio web y política de privacidad.
+[ ] Generar AAB Release firmado.
+[ ] Completar permisos y justificar el acceso a ubicación si Play Console lo solicita.
+[ ] Completar ficha de Play Store con textos e imágenes.
+[ ] Sustituir capturas promocionales por capturas reales del dispositivo antes del envío.
+[ ] Revisar el precio: gratuita.
+[ ] Revisar países y distribución.
+[ ] Probar instalación del AAB en dispositivo/emulador limpio.
+[ ] Completar declaración de actualizaciones y versión 1.1.22 / versionCode 22.
+
+Imágenes mínimas:
+• Icono: 512 x 512 PNG
+• Gráfico destacado: 1024 x 500 PNG/JPEG
+• Capturas: al menos 2; 1080 x 1920 recomendada
+
+Comandos Android:
+dotnet build TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net10.0-android -c Release
+dotnet publish TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net10.0-android -c Release

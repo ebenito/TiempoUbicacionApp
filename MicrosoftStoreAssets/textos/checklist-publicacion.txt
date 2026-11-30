@@ -1,0 +1,18 @@
+CHECKLIST MICROSOFT STORE (SIN PAQUETE)
+
+[ ] Revisar nombre, descripción corta y completa.
+[ ] Revisar keywords y categoría.
+[ ] Confirmar soporte de contacto (email).
+[ ] Confirmar versión comercial y notas de versión.
+[ ] Subir iconografía/listings al apartado Store listings.
+[ ] Subir capturas de pantalla para desktop.
+[ ] Revisar declaración de capacidades (internetClient/location).
+[ ] Verificar política de privacidad pública si aplica.
+[ ] Revisar disponibilidad por mercados e idiomas.
+
+Requisitos gráficos recomendados (Store listing):
+• Capturas desktop: 1366x768 o superiores
+• Imagen promocional horizontal: 1920x1080
+• Icono/branding: usar recursos coherentes con la app
+
+Nota: en esta carpeta NO se genera ni incluye ningún .msix/.appxupload.

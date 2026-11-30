@@ -1,0 +1,6 @@
+Versión 1.1.22
+
+• Mejoras de estabilidad general.
+• Mejoras en gestión de backup y restauración.
+• Ajustes de experiencia visual y navegación.
+• Optimizaciones internas para Android y Windows.

@@ -350,7 +350,7 @@ No hace falta `<meta-data android:name="com.google.android.geo.API_KEY">` porque
 
 Windows (`Platforms/Windows/Package.appxmanifest`): capacidad `internetClient` y, si usas GPS, `location`.
 
-Paquetes NuGet: ninguno específico de mapas. `CommunityToolkit.Maui.Maps` está referenciado en este proyecto por una fase anterior, pero no lo usa ningún código y puede eliminarse sin efecto. Lo mismo vale para la variable `MAPS_API_KEY` que lee `MauiProgram.cs`.
+Paquetes NuGet: ninguno específico de mapas. El proyecto no referencia `CommunityToolkit.Maui.Maps` ni necesita la variable `MAPS_API_KEY`.
 
 ## 7. Limitaciones y recomendaciones
 

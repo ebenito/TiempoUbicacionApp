@@ -54,7 +54,7 @@ Diálogos nativos (confirmaciones, alertas con botón): usar `Helpers/DialogHelp
 ### Mapas
 No se usa ningún control de mapa nativo ni API key. Hay tres implementaciones independientes: iframe en `MainPage` (Google `output=embed` u OSM `export/embed.html` según `ISettingsService.GetMapProviderAsync`), Leaflet con teselas de OSM en `EditEntryPage` (JS en `wwwroot/scripts.js`, con `DotNetObjectReference` para devolver la posición del pin) y enlaces `<a target="_blank">` en el histórico. Las URLs se construyen en `Helpers/CoordinatesHelper.cs`. Detalle completo y guía para replicarlo en `MAPAS_SIN_API_KEY.md`.
 
-`CommunityToolkit.Maui.Maps` y la variable `MAPS_API_KEY` (secreto de CI leído en `MauiProgram.cs`) están configurados pero **ningún código los consume**; en el dispositivo la variable llega vacía.
+No se usa ningún control de mapa nativo ni API key: los mapas se muestran mediante URLs web de Google Maps/OpenStreetMap o Leaflet.
 
 ### Tema y estilos
 - `Services/ThemeService.cs` construye el `MudTheme` (paleta teal) y guarda la preferencia. `MainLayout` añade o quita la clase `app-dark` en `<body>` por JS interop; los overrides de modo oscuro de `wwwroot/css/app.css` cuelgan de `.app-dark` y `.mud-dark`.

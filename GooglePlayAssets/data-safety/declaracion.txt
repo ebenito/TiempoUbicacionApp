@@ -1,0 +1,37 @@
+DECLARACIÓN ORIENTATIVA PARA GOOGLE PLAY CONSOLE
+
+Antes de enviarla, revisa el consentimiento real de la versión publicada. Datos declarables:
+
+1. Ubicación aproximada/precisa
+Tipo: datos de ubicación aproximada y precisa.
+Recogida: sí, mientras se solicita el dato actual.
+Compartida: no por el servidor propio de la app.
+Cifrado en tránsito: las solicitudes externas de mapas/geocodificación deben cumplimentarse según el proveedor.
+Eliminación: borrar registros o desinstalar la app.
+Uso: funciones de la app y experiencia.
+
+2. Datos personales
+Correo de soporte: info@tubkala.com. No se recoge automáticamente en el flujo normal.
+
+3. Datos almacenados
+Historial, coordenadas y ajustes: almacenamiento local y no compartido con un servidor propio.
+
+4. Permisos Android
+ACCESS_FINE_LOCATION
+ACCESS_COARSE_LOCATION
+INTERNET
+ACCESS_NETWORK_STATE
+
+5. Compartir datos
+Google Maps/OpenStreetMap/Nominatim reciben datos necesarios cuando el usuario carga mapas o geocodificación.
+
+6. Anuncios
+No hay SDK publicitario configurado actualmente.
+
+7. Compras
+No hay compras integradas configuradas actualmente.
+
+8. Público objetivo
+Recomendado clasificar de forma adulta y completar el cuestionario de públicos según el contenido real.
+
+Nota: esta información es un borrador técnico, no sustituye la revisión de Google Play Console ni la publicación de la política en una URL pública.

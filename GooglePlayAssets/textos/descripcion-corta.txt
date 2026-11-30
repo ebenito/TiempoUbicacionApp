@@ -1,0 +1,1 @@
+Hora local y UTC, ubicación GPS, zona horaria y respaldo del historial.

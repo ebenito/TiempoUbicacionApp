@@ -1,0 +1,20 @@
+Tiempo & Ubicación es una app para consultar y guardar información horaria y geográfica de forma rápida.
+
+Con una interfaz limpia, muestra hora local, hora UTC, desfase horario, zona y estado de horario de verano/invierno (DST). También permite obtener la ubicación GPS, ver coordenadas y consultar la posición en mapa.
+
+Funciones principales:
+• Fecha y hora local en tiempo real
+• Hora UTC y desfase
+• Identificación de horario estándar o DST
+• Ubicación GPS y nombre del lugar
+• Coordenadas en formatos útiles para observación/estación
+• Mapa con proveedor seleccionable (Google/OpenStreetMap)
+• Guardado local de histórico en SQLite
+• Edición y eliminación de entradas
+• Compartir datos y copia de seguridad/restauración
+• Tema claro/oscuro y ajustes de actualización
+
+Pensada para usuarios que necesitan ubicar rápidamente su posición y contexto horario, incluyendo uso en campo.
+
+Desarrollador: Esteban Benito
+Contacto: info@tubkala.com

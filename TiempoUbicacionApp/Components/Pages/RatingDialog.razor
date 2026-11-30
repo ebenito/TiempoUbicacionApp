@@ -50,12 +50,6 @@
                                OnClick="@(() => _selectedStore = RatingService.AndroidStore.Play)">
                         🟢 Google Play
                     </MudButton>
-                    <MudButton Variant="@(_selectedStore == RatingService.AndroidStore.Amazon ? Variant.Filled : Variant.Outlined)"
-                               Color="Color.Warning"
-                               Size="Size.Small"
-                               OnClick="@(() => _selectedStore = RatingService.AndroidStore.Amazon)">
-                        🟠 Amazon
-                    </MudButton>
                 </MudStack>
             }
         }

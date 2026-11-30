@@ -1,0 +1,9 @@
+﻿AAB para Google Play
+Archivo: TiempoUbicacionApp-1.1.22-Signed.aab
+Version name: 1.1.22
+Version code: 22
+Application ID: com.tubkala.tiempoubicacionapp
+SHA-256: 85F202D37518CC36B8D5C1D269A70C15930A06300C06B8B08F599860F4F2E3BB
+Tamaño: 35815803 bytes
+Estado: generado y firmado en Release
+Formato: Android App Bundle (.aab)
