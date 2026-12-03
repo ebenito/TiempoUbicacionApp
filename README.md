@@ -31,3 +31,6 @@ App **.NET MAUI + Blazor Hybrid** para **Windows (MSIX)** y **Android** que mues
 
 ## Publicación en Windows (MSIX)
 Preparado para empaquetado **MSIX** en Windows (`WindowsPackageType=MSIX`).
+
+## Publicación en Google Play (Android)
+Consulta [PUBLICAR_GOOGLE_PLAY.md](PUBLICAR_GOOGLE_PLAY.md) para generar, firmar, verificar y subir el Android App Bundle (`.aab`).
