@@ -791,29 +791,50 @@ body.mud-dark .location-name-value {
     cursor: pointer;
 }
 
-/* Botón activo (Microsoft) */
-a.store-btn-microsoft {
+/* Botones activos por tienda */
+a.store-btn-microsoft,
+a.store-btn-google {
     background: var(--teal-50, #f0fdfa);
     border-color: rgba(13,148,136,.3);
     color: inherit;
 }
 
-    a.store-btn-microsoft:hover {
+    a.store-btn-microsoft:hover,
+    a.store-btn-google:hover {
         background: rgba(20,184,166,.12);
         border-color: var(--teal-500);
         transform: translateY(-2px);
         box-shadow: 0 4px 16px rgba(13,148,136,.18);
     }
 
-    a.store-btn-microsoft .store-btn-arrow {
+    a.store-btn-microsoft .store-btn-arrow,
+    a.store-btn-google .store-btn-arrow {
         margin-left: auto;
         font-size: 1.1rem;
         color: var(--teal-600);
         transition: transform 0.18s ease;
     }
 
-    a.store-btn-microsoft:hover .store-btn-arrow {
+    a.store-btn-microsoft:hover .store-btn-arrow,
+    a.store-btn-google:hover .store-btn-arrow {
         transform: translateX(4px);
+    }
+
+/* Google Play usa un acento verde propio sin mezclarlo con Microsoft */
+a.store-btn-google {
+    background: rgba(52,168,83,.08);
+    border-color: rgba(52,168,83,.3);
+}
+
+    a.store-btn-google:hover {
+        background: rgba(52,168,83,.14);
+        border-color: #34a853;
+        box-shadow: 0 4px 16px rgba(52,168,83,.18);
+    }
+
+    a.store-btn-google .store-btn-icon,
+    a.store-btn-google .store-btn-arrow {
+        color: #34a853;
     }
 
 /* Botón "próximamente" (deshabilitado visualmente) */
@@ -886,6 +907,33 @@ body.mud-dark a.store-btn-microsoft {
         background: rgba(20,184,166,.15);
         border-color: #2dd4bf;
     }
+
+.app-dark a.store-btn-google,
+body.app-dark a.store-btn-google,
+.mud-dark a.store-btn-google,
+body.mud-dark a.store-btn-google {
+    background: rgba(52,168,83,.08);
+    border-color: rgba(52,168,83,.35);
+}
+
+    .app-dark a.store-btn-google:hover,
+    body.app-dark a.store-btn-google:hover,
+    .mud-dark a.store-btn-google:hover,
+    body.mud-dark a.store-btn-google:hover {
+        background: rgba(52,168,83,.15);
+        border-color: #34a853;
+    }
+
+.app-dark a.store-btn-google .store-btn-icon,
+body.app-dark a.store-btn-google .store-btn-icon,
+.mud-dark a.store-btn-google .store-btn-icon,
+body.mud-dark a.store-btn-google .store-btn-icon,
+.app-dark a.store-btn-google .store-btn-arrow,
+body.app-dark a.store-btn-google .store-btn-arrow,
+.mud-dark a.store-btn-google .store-btn-arrow,
+body.mud-dark a.store-btn-google .store-btn-arrow {
+    color: #34a853;
+}
 
 .app-dark .store-btn-icon,
 body.app-dark .store-btn-icon,

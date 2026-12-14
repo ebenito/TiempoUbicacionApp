@@ -1,0 +1,266 @@
+@page "/polaris"
+@using System.Globalization
+@using TiempoUbicacionApp.Services
+@inject GeolocationService GeolocationService
+@inject IAlertService AlertService
+@implements IAsyncDisposable
+
+<MudContainer MaxWidth="MaxWidth.Small" Class="py-4">
+
+    <!-- Cabecera -->
+    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mb-4">
+        <span style="width:10px;height:10px;border-radius:50%;background:#14b8a6;display:inline-block;"></span>
+        <MudText Typo="Typo.h5" Style="font-weight:700;letter-spacing:-.01em;">Estrella Polar</MudText>
+    </MudStack>
+
+    @if (_loading)
+    {
+        <MudStack AlignItems="AlignItems.Center" Class="py-10">
+            <MudProgressCircular Indeterminate="true" Color="Color.Primary" Size="Size.Medium" />
+            <MudText Style="font-size:.8rem;color:var(--slate-400);">Obteniendo ubicación…</MudText>
+        </MudStack>
+    }
+    else if (_lat < 0)
+    {
+        <MudAlert Severity="Severity.Info" Elevation="0" Style="border-radius:10px;">
+            Estás en el hemisferio sur: Polaris no es visible. Para alinear una montura ecuatorial
+            se usa σ Octantis (no incluida todavía).
+        </MudAlert>
+    }
+    else if (_info is not null)
+    {
+        <!-- ── Retícula ───────────────────────────────────────────────── -->
+        <MudCard Elevation="0" Class="mb-4">
+            <div class="card-header-custom">
+                <span class="card-title">
+                    <span class="card-title-icon">⭐</span>
+                    Posición de Polaris
+                </span>
+                <span class="badge badge-teal">En vivo</span>
+            </div>
+
+            <MudCardContent Class="pt-2 pb-3 px-4">
+
+                <div style="display:flex;justify-content:center;">
+                    <svg viewBox="0 0 320 320" width="100%" style="max-width:340px;@(_night ? "background:#000;border-radius:12px;" : "")">
+
+                        @* Círculos de escala: 0.5°, 1°, 1.5°, 2° *@
+                        @for (int i = 1; i <= 4; i++)
+                        {
+                            <circle cx="@Cx" cy="@Cy" r="@F(i * 0.5 * PxPerDeg)"
+                                    fill="none" stroke="@Ink" stroke-opacity="@(i == 4 ? "0.9" : "0.35")"
+                                    stroke-width="@(i == 4 ? "2" : "1")" />
+                        }
+
+                        @* Ejes *@
+                        <line x1="@Cx" y1="@F(Cy - Outer)" x2="@Cx" y2="@F(Cy + Outer)" stroke="@Ink" stroke-opacity="0.35" />
+                        <line x1="@F(Cx - Outer)" y1="@Cy" x2="@F(Cx + Outer)" y2="@Cy" stroke="@Ink" stroke-opacity="0.35" />
+
+                        @* Marcas horarias *@
+                        @for (int h = 0; h < 12; h++)
+                        {
+                            var p1 = Pt(Outer, h);
+                            var p2 = Pt(Outer - (h % 3 == 0 ? 12 : 7), h);
+                            <line x1="@F(p1.x)" y1="@F(p1.y)" x2="@F(p2.x)" y2="@F(p2.y)" stroke="@Ink" stroke-width="2" />
+                        }
+
+                        @* Etiquetas 12 / 3 / 6 / 9 *@
+                        <text x="@Cx" y="12" text-anchor="middle" font-size="12" fill="@Ink">12</text>
+                        <text x="@Cx" y="316" text-anchor="middle" font-size="12" fill="@Ink">6</text>
+                        <text x="6" y="@F(Cy + 4)" text-anchor="start" font-size="12" fill="@Ink">9</text>
+                        <text x="314" y="@F(Cy + 4)" text-anchor="end" font-size="12" fill="@Ink">3</text>
+
+                        @* Polo norte celeste *@
+                        <circle cx="@Cx" cy="@Cy" r="3" fill="@Ink" />
+                        <text x="@F(Cx + 8)" y="@F(Cy + 14)" font-size="9" fill="@Ink" fill-opacity="0.7">Polo</text>
+
+                        @* Círculo de Polaris (su órbita alrededor del polo) *@
+                        <circle cx="@Cx" cy="@Cy" r="@F(PolarisR)" fill="none"
+                                stroke="@Ink" stroke-dasharray="4 4" stroke-opacity="0.7" />
+
+                        @* Polaris *@
+                        <circle cx="@F(_pp.x)" cy="@F(_pp.y)" r="11" fill="none" stroke="@Ink" />
+                        <circle cx="@F(_pp.x)" cy="@F(_pp.y)" r="6" fill="@Star" />
+                        <text x="@F(_pp.x + 14)" y="@F(_pp.y - 10)" font-size="12" fill="@Ink">Polaris</text>
+                    </svg>
+                </div>
+
+                <MudStack Row="true" Justify="Justify.Center" Class="mt-2">
+                    <MudText Typo="Typo.h4" Class="data-mono" Style="color:var(--teal-600);">
+                        @PolarisCalculator.FormatClock(Clock)
+                    </MudText>
+                </MudStack>
+                <MudText Align="Align.Center" Style="font-size:.75rem;color:var(--slate-400);">
+                    posición horaria de Polaris en el visor polar
+                </MudText>
+
+                <MudDivider Class="my-3" />
+
+                <MudSwitch T="bool" @bind-Value="_mirror" Color="Color.Primary" Dense="true"
+                           Label="@(_mirror ? "Vista de visor polar (imagen espejo, como SynScan)" : "Vista de cielo (mirando al norte)")" />
+                <MudSwitch T="bool" @bind-Value="_night" Color="Color.Error" Dense="true" Label="Retícula en rojo (visión nocturna)" />
+
+            </MudCardContent>
+        </MudCard>
+
+        <!-- ── Datos ─────────────────────────────────────────────────── -->
+        <MudCard Elevation="0" Class="mb-4">
+            <div class="card-header-custom">
+                <span class="card-title">
+                    <span class="card-title-icon">🔭</span>
+                    Datos para la alineación
+                </span>
+                <MudIconButton Icon="@Icons.Material.Filled.Refresh" Size="Size.Small"
+                               Color="Color.Primary" OnClick="ReloadLocationAsync" />
+            </div>
+            <MudCardContent Class="pt-2 pb-3 px-4">
+                <div class="stat-row">
+                    <span class="stat-label">Ángulo horario</span>
+                    <span class="stat-value data-mono">@PolarisCalculator.FormatHm(_info.HourAngleHours)</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Visor polar</span>
+                    <span class="stat-value data-mono">@PolarisCalculator.FormatClock(_info.ClockScope)</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Cielo (a ojo)</span>
+                    <span class="stat-value data-mono">@PolarisCalculator.FormatClock(_info.ClockSky)</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">T. sidéreo local</span>
+                    <span class="stat-value data-mono">@PolarisCalculator.FormatHm(_info.LstHours)</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">AR / Dec</span>
+                    <span class="stat-value data-mono">@PolarisCalculator.FormatHm(_info.RaHours) / @F2(_info.DecDeg)°</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Distancia al polo</span>
+                    <span class="stat-value data-mono">@F1(_info.SeparationArcmin)′</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Altura polo</span>
+                    <span class="stat-value data-mono">@F2(_lat)° <span style="font-size:.75rem;color:var(--slate-400);">(= tu latitud)</span></span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Polaris alt / az</span>
+                    <span class="stat-value data-mono">@F2(_info.AltDeg)° / @F2(_info.AzDeg)°</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Lugar</span>
+                    <span class="stat-value data-mono" style="font-size:.8rem;">@_place</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Hora UTC</span>
+                    <span class="stat-value data-mono">@_utc.ToString("HH:mm:ss")</span>
+                </div>
+            </MudCardContent>
+        </MudCard>
+
+        <MudAlert Severity="Severity.Info" Elevation="0" Style="border-radius:10px;font-size:.8rem;">
+            Coloca Polaris en el círculo discontinuo en la posición horaria indicada. Si tu visor es de otra marca,
+            comprueba si muestra la imagen invertida y usa "Vista de cielo" o "Vista de visor polar" según corresponda.
+        </MudAlert>
+    }
+
+</MudContainer>
+
+@code {
+    // ── Geometría del dibujo ─────────────────────────────────────────────
+    private const double Cx = 160, Cy = 160;
+    private const double PxPerDeg = 70;                 // 2° = 140 px (radio exterior)
+    private const double Outer = 2.0 * PxPerDeg;
+
+    private double _lat = 40.4, _lon = -3.7;            // valores por defecto (Madrid) hasta tener GPS
+    private string _place = string.Empty;
+    private bool _loading = true;
+    private bool _mirror = true;                         // true = visor polar (espejo), false = cielo
+    private bool _night;
+    private PolarisInfo? _info;
+    private DateTime _utc = DateTime.UtcNow;
+    private (double x, double y) _pp;
+
+    private readonly CancellationTokenSource _cts = new();
+
+    private double Clock => _info is null ? 0 : (_mirror ? _info.ClockScope : _info.ClockSky);
+    private double PolarisR => (_info?.SeparationArcmin ?? 39) / 60.0 * PxPerDeg;
+    private string Ink => _night ? "#ff3b3b" : "var(--teal-600)";
+    private string Star => _night ? "#ff3b3b" : "#f59e0b";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ReloadLocationAsync();
+        _ = RunClockAsync(_cts.Token);
+    }
+
+    private async Task ReloadLocationAsync()
+    {
+        try
+        {
+            var loc = await GeolocationService.GetCurrentLocationAsync(forceNew: false);
+            if (loc.Lat != 0 || loc.Lng != 0)
+            {
+                _lat = loc.Lat;
+                _lon = loc.Lng;
+                _place = string.IsNullOrWhiteSpace(loc.Name) ? $"{F2(_lat)}, {F2(_lon)}" : loc.Name;
+            }
+            else
+            {
+                _place = "Ubicación por defecto (GPS no disponible)";
+                await AlertService.ShowToastAsync("No se pudo obtener el GPS; usando ubicación por defecto.");
+            }
+        }
+        catch (Exception ex)
+        {
+            _place = "Ubicación por defecto";
+            await AlertService.ShowToastAsync("Error de ubicación: " + ex.Message);
+        }
+        finally
+        {
+            _loading = false;
+        }
+
+        Recalc();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void Recalc()
+    {
+        _utc = DateTime.UtcNow;
+        _info = PolarisCalculator.Compute(_lat, _lon, _utc);
+        _pp = Pt(PolarisR, Clock);
+    }
+
+    private async Task RunClockAsync(CancellationToken ct)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(ct))
+            {
+                Recalc();
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    // Punto en el dibujo a radio r (px) y posición horaria 0..12
+    private static (double x, double y) Pt(double r, double clock)
+    {
+        double a = clock / 12.0 * 2.0 * Math.PI;
+        return (Cx + r * Math.Sin(a), Cy - r * Math.Cos(a));
+    }
+
+    // Siempre cultura invariante: en es-ES la coma decimal rompería el SVG.
+    private static string F(double v)  => v.ToString("0.##", CultureInfo.InvariantCulture);
+    private static string F1(double v) => v.ToString("0.0", CultureInfo.InvariantCulture);
+    private static string F2(double v) => v.ToString("0.00", CultureInfo.InvariantCulture);
+
+    public ValueTask DisposeAsync()
+    {
+        _cts.Cancel();
+        _cts.Dispose();
+        return ValueTask.CompletedTask;
+    }
+}

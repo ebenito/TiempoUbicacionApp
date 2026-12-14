@@ -58,6 +58,46 @@
         <Platforms>AnyCPU;x64</Platforms>
     </PropertyGroup>
 
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-android|AnyCPU'">
+      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+      <ApplicationVersion>25</ApplicationVersion>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-windows10.0.26100.0|AnyCPU'">
+      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+      <ApplicationVersion>25</ApplicationVersion>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-android|x64'">
+      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+      <ApplicationVersion>25</ApplicationVersion>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-windows10.0.26100.0|x64'">
+      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+      <ApplicationVersion>25</ApplicationVersion>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-android|AnyCPU'">
+      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+      <ApplicationVersion>25</ApplicationVersion>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-windows10.0.26100.0|AnyCPU'">
+      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+      <ApplicationVersion>25</ApplicationVersion>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-android|x64'">
+      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+      <ApplicationVersion>25</ApplicationVersion>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-windows10.0.26100.0|x64'">
+      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+      <ApplicationVersion>25</ApplicationVersion>
+    </PropertyGroup>
+
     <ItemGroup>
         <!-- App Icon -->
         <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#E5E5E5" />
