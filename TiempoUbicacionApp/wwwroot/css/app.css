@@ -622,7 +622,35 @@ html, body {
    .mud-dark es el fallback por si MudBlazor lo pone también.
    ============================================================ */
 
-/* ── Cards ── */
+/* Fondo de página y contenedores raíz */
+body.app-dark,
+body.app-dark #app,
+body.app-dark .app-layout,
+body.app-dark .app-main-content,
+body.app-dark .mud-main-content,
+body.app-dark .mud-container,
+body.mud-dark,
+body.mud-dark #app,
+body.mud-dark .app-layout,
+body.mud-dark .app-main-content,
+body.mud-dark .mud-main-content,
+body.mud-dark .mud-container {
+    background-color: #0f172a !important;
+    color: #e2e8f0;
+}
+
+body,
+#app,
+.app-layout,
+.app-main-content {
+    transition: background-color 200ms ease, color 200ms ease;
+}
+
+body.app-dark .app-layout,
+body.mud-dark .app-layout {
+    min-height: 100vh;
+}
+
 .app-dark .mud-card,
 body.app-dark .mud-card,
 .mud-dark .mud-card,
