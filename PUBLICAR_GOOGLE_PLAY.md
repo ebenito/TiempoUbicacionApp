@@ -134,7 +134,8 @@ Antes de subir el archivo, inspecciona su certificado:
 ```powershell
 & "C:\Program Files\Android\openjdk\jdk-21.0.8\bin\jarsigner.exe" `
   -verify -verbose -certs $aab.FullName 2>&1 |
-  Select-String "X.509, CN=|jar verified" -Unique
+  Select-String "X.509, CN=|jar verified" |
+  Select-Object -Unique
 ```
 
 Resultado correcto: aparece el firmante de la clave de publicación y termina con:
@@ -165,17 +166,17 @@ Para el primer lanzamiento, habilita y configura **Play App Signing** cuando lo 
 
 ## 8. Avisos que no bloquean la publicación
 
-### No hay archivo de desofuscación
+### Optimización de código DEX baja / Porcentaje de ofuscación bajo
 
-Es normal si no se usan R8/ProGuard para ofuscar y reducir el código. Se puede continuar sin archivo.
+Desde esta versión, el proyecto publica Android en `Release` con **R8 + ProGuard** y genera `mapping.txt` automáticamente.
 
-Para comprobar si se generó un `mapping.txt`:
+Si Play Console sigue mostrando métricas bajas, revisa que el AAB subido sea realmente el último `Release` y confirma que existe el mapeo:
 
 ```powershell
-Get-ChildItem .\TiempoUbicacionApp\obj -Recurse -Filter mapping.txt
+Get-ChildItem .\TiempoUbicacionApp\bin\Release\net11.0-android -Recurse -Filter mapping.txt
 ```
 
-Si existe y el proyecto usa ofuscación, comprime y sube ese archivo como archivo de desofuscación en Play Console.
+Después, comprime ese `mapping.txt` (zip) y súbelo como archivo de desofuscación en Play Console para mejorar la trazabilidad de fallos.
 
 ### No se han subido símbolos de depuración nativos
 

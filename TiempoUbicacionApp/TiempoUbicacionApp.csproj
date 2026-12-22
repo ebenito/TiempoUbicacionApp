@@ -98,6 +98,12 @@
       <ApplicationVersion>25</ApplicationVersion>
     </PropertyGroup>
 
+    <PropertyGroup Condition="'$(Configuration)' == 'Release' and $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+      <AndroidLinkTool>r8</AndroidLinkTool>
+      <AndroidEnableProguard>true</AndroidEnableProguard>
+      <AndroidCreateProguardMappingFile>true</AndroidCreateProguardMappingFile>
+    </PropertyGroup>
+
     <ItemGroup>
         <!-- App Icon -->
         <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#E5E5E5" />
