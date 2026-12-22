@@ -102,6 +102,7 @@
       <AndroidLinkTool>r8</AndroidLinkTool>
       <AndroidEnableProguard>true</AndroidEnableProguard>
       <AndroidCreateProguardMappingFile>true</AndroidCreateProguardMappingFile>
+      <PublishReadyToRun>false</PublishReadyToRun>
     </PropertyGroup>
 
     <ItemGroup>
