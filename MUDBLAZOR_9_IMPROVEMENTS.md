@@ -174,8 +174,8 @@ dotnet test (si aplica)
 ---
 
 **Versión:** MudBlazor 9.0  
-**Framework:** .NET 10  
+**Framework:** .NET 11  
 **Patrón:** MAUI Blazor Hybrid  
-**Material Design:** 3  
+**Material Design:** 3
 
 ¡Tu aplicación ahora luce moderna con Material Design 3 y funciona correctamente! 🎉

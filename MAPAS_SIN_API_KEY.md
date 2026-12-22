@@ -1,6 +1,6 @@
 # Mapas en MAUI Blazor Hybrid sin API key de Google
 
-Esta guía explica cómo TiempoUbicacionApp muestra mapas sin registrar ninguna clave de Google Maps, y qué hace falta para repetirlo en otro proyecto. Todo el código citado está en este repositorio y compila con .NET 10 y MAUI 10.
+Esta guía explica cómo TiempoUbicacionApp muestra mapas sin registrar ninguna clave de Google Maps, y qué hace falta para repetirlo en otro proyecto. Todo el código citado está en este repositorio y compila con .NET 11 y MAUI 11.
 
 ## La idea en dos líneas
 

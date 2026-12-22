@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 App **.NET MAUI Blazor Hybrid** (un único `BlazorWebView` dentro de `MainPage.xaml`) para **Android** y **Windows (MSIX)**. Muestra hora local/UTC, zona horaria y DST, la posición GPS con nombre del lugar y un mapa, y guarda un histórico en SQLite. UI con **MudBlazor**. Idioma del código, comentarios, UI y commits: **español**.
 
-Proyecto único: `TiempoUbicacionApp/TiempoUbicacionApp.csproj`. Solo compila con **.NET 10** (`net10.0-android` y, solo en Windows, `net10.0-windows10.0.26100.0`). No hay proyecto de tests.
+Proyecto principal: `TiempoUbicacionApp/TiempoUbicacionApp.csproj`. Compila con **.NET 11** (`net11.0-android` y, solo en Windows, `net11.0-windows10.0.26100.0`). También existen `TiempoUbicacionApp.Core` y `TiempoUbicacionApp.Tests`.
 
 ## Comandos
 
@@ -15,14 +15,14 @@ Proyecto único: `TiempoUbicacionApp/TiempoUbicacionApp.csproj`. Solo compila co
 dotnet restore TiempoUbicacionApp/TiempoUbicacionApp.csproj
 
 # Compilar un destino concreto (lo que usa la CI)
-dotnet build TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net10.0-android -c Debug --no-restore
-dotnet build TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net10.0-windows10.0.26100.0 -c Debug --no-restore
+dotnet build TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net11.0-android -c Debug --no-restore
+dotnet build TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net11.0-windows10.0.26100.0 -c Debug --no-restore
 
 # Ejecutar en Android (emulador o dispositivo conectado)
-dotnet build TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net10.0-android -t:Run
+dotnet build TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net11.0-android -t:Run
 
 # Publicar MSIX (perfil en Properties/PublishProfiles)
-dotnet publish TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net10.0-windows10.0.26100.0 -c Release -p:PublishProfile=MSIX-win-x64
+dotnet publish TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net11.0-windows10.0.26100.0 -c Release -p:PublishProfile=MSIX-win-x64
 ```
 
 En Windows la ejecución habitual es desde Visual Studio (el perfil de `launchSettings.json` es `MsixPackage`). Para verificar un cambio basta con compilar ambos TFM y revisar que no aparecen errores ni nuevos avisos.
@@ -73,4 +73,4 @@ No se usa ningún control de mapa nativo ni API key: los mapas se muestran media
 ## Estado conocido
 - `Services/PhotoService.android.cs` (búsqueda de fotos cercanas por EXIF) no está registrado ni se usa; es código sin conectar. Si se retoma, necesita `READ_MEDIA_IMAGES` en el manifest y sustituir `GetLatLong` por la propiedad `LatLong`.
 - `MUDBLAZOR_9_IMPROVEMENTS.md` describe una paleta Material 3 morada que ya no existe; la paleta real vive en `ThemeService`.
-- `.github/upgrades/` son los artefactos del asistente de migración a .NET 10; no son código.
+- `.github/upgrades/` son los artefactos del asistente de migración a .NET 10; no son código de la app activa.

@@ -1,10 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
 
     <PropertyGroup>
-        <TargetFrameworks>net10.0-android</TargetFrameworks>
-        <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.26100.0</TargetFrameworks>
+        <TargetFrameworks>net11.0-android</TargetFrameworks>
+        <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.26100.0</TargetFrameworks>
         <!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
-        <!-- <TargetFrameworks>$(TargetFrameworks);net10.0-tizen</TargetFrameworks> -->
+        <!-- <TargetFrameworks>$(TargetFrameworks);net11.0-tizen</TargetFrameworks> -->
 
         <!-- Note for MacCatalyst:
             The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
@@ -29,9 +29,9 @@
         <ApplicationId>com.tubkala.tiempoubicacionapp</ApplicationId>
 
         <!-- Versions -->
-        <ApplicationDisplayVersion>1.1.23</ApplicationDisplayVersion>
-        <ApplicationVersion>23</ApplicationVersion>
-        <PackageVersion>1.1.23</PackageVersion>
+        <ApplicationDisplayVersion>1.1.26</ApplicationDisplayVersion>
+        <ApplicationVersion>25</ApplicationVersion>
+        <PackageVersion>1.1.26</PackageVersion>
 
         <!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
         <WindowsPackageType>MSIX</WindowsPackageType>
@@ -58,43 +58,43 @@
         <Platforms>AnyCPU;x64</Platforms>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-android|AnyCPU'">
-      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net11.0-android|AnyCPU'">
+      <ApplicationDisplayVersion>1.1.26</ApplicationDisplayVersion>
       <ApplicationVersion>25</ApplicationVersion>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-windows10.0.26100.0|AnyCPU'">
-      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net11.0-windows10.0.26100.0|AnyCPU'">
+      <ApplicationDisplayVersion>1.1.26</ApplicationDisplayVersion>
       <ApplicationVersion>25</ApplicationVersion>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-android|x64'">
-      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net11.0-android|x64'">
+      <ApplicationDisplayVersion>1.1.26</ApplicationDisplayVersion>
       <ApplicationVersion>25</ApplicationVersion>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-windows10.0.26100.0|x64'">
-      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net11.0-windows10.0.26100.0|x64'">
+      <ApplicationDisplayVersion>1.1.26</ApplicationDisplayVersion>
       <ApplicationVersion>25</ApplicationVersion>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-android|AnyCPU'">
-      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net11.0-android|AnyCPU'">
+      <ApplicationDisplayVersion>1.1.26</ApplicationDisplayVersion>
       <ApplicationVersion>25</ApplicationVersion>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-windows10.0.26100.0|AnyCPU'">
-      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net11.0-windows10.0.26100.0|AnyCPU'">
+      <ApplicationDisplayVersion>1.1.26</ApplicationDisplayVersion>
       <ApplicationVersion>25</ApplicationVersion>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-android|x64'">
-      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net11.0-android|x64'">
+      <ApplicationDisplayVersion>1.1.26</ApplicationDisplayVersion>
       <ApplicationVersion>25</ApplicationVersion>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-windows10.0.26100.0|x64'">
-      <ApplicationDisplayVersion>1.1.25</ApplicationDisplayVersion>
+    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net11.0-windows10.0.26100.0|x64'">
+      <ApplicationDisplayVersion>1.1.26</ApplicationDisplayVersion>
       <ApplicationVersion>25</ApplicationVersion>
     </PropertyGroup>
 
@@ -168,17 +168,17 @@
       <ProjectReference Include="..\TiempoUbicacionApp.Core\TiempoUbicacionApp.Core.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-        <PackageReference Include="CommunityToolkit.Maui" Version="16.0.0" />
-        <PackageReference Include="Microsoft.Extensions.Validation" Version="10.0.16" />
-        <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.130" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="10.0.130" />
-        <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.16" />
-        <PackageReference Include="MudBlazor" Version="9.15.0" />
-        <PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
-        <PackageReference Include="System.Windows.Extensions" Version="10.0.16" />
-		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.16" />
-    </ItemGroup>
+		<ItemGroup>
+				<PackageReference Include="CommunityToolkit.Maui" Version="18.0.0" />
+				<PackageReference Include="Microsoft.Extensions.Validation" Version="11.0.1" />
+				<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
+				<PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="11.0.20" />
+				<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
+				<PackageReference Include="MudBlazor" Version="9.16.0" />
+				<PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
+				<PackageReference Include="System.Windows.Extensions" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
+		</ItemGroup>
 
     <ItemGroup>
       <Compile Update="Platforms\Windows\PlatformServiceRegistration.cs">

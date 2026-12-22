@@ -11,13 +11,13 @@ App **.NET MAUI + Blazor Hybrid** para **Windows (MSIX)** y **Android** que mues
 - Menú con Histórico y Acerca de
 
 ## Tecnología
-- Target frameworks: `net10.0-android` y `net10.0-windows10.0.26100.0`
+- Target frameworks: `net11.0-android` y `net11.0-windows10.0.26100.0`
 - UI: MAUI + Blazor WebView + MudBlazor
 - Datos: SQLite
 
 ## Requisitos
 - Visual Studio 2026 con cargas de trabajo .NET MAUI
-- **SDK .NET 10.0**
+- **SDK .NET 11.0**
 - Emulador o dispositivo Android (para probar Android)
 
 ## Instalación

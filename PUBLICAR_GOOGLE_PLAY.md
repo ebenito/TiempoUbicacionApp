@@ -1,11 +1,11 @@
 # Publicar el AAB de Android en Google Play
 
-Guía para generar y verificar el Android App Bundle (`.aab`) de **Tiempo & Ubicación** con .NET 10.
+Guía para generar y verificar el Android App Bundle (`.aab`) de **Tiempo & Ubicación** con .NET 11.
 
 ## 1. Requisitos
 
 - Windows con Visual Studio 2026 y la carga de trabajo .NET MAUI.
-- .NET 10 SDK.
+- .NET 11 SDK.
 - JDK incluido con las herramientas de Android.
 - Una clave de subida de Google Play.
 
@@ -76,7 +76,7 @@ Desde la raíz del repositorio, ejecuta:
 
 ```powershell
 dotnet clean .\TiempoUbicacionApp\TiempoUbicacionApp.csproj `
-  -f net10.0-android `
+  -f net11.0-android `
   -c Release
 
 $env:AndroidKeyStore = "true"
@@ -86,7 +86,7 @@ $env:AndroidSigningStorePass = Read-Host "Contraseña del almacén"
 $env:AndroidSigningKeyPass = Read-Host "Contraseña de la clave"
 
 dotnet publish .\TiempoUbicacionApp\TiempoUbicacionApp.csproj `
-  -f net10.0-android `
+  -f net11.0-android `
   -c Release `
   -p:AndroidPackageFormat=aab
 ```
@@ -112,7 +112,7 @@ Remove-Item Env:AndroidSigningKeyAlias
 
 ```powershell
 $aab = Get-ChildItem `
-  ".\TiempoUbicacionApp\bin\Release\net10.0-android\publish\*.aab" |
+  ".\TiempoUbicacionApp\bin\Release\net11.0-android\publish\*.aab" |
   Sort-Object LastWriteTime -Descending |
   Select-Object -First 1
 
@@ -122,7 +122,7 @@ $aab.FullName
 El archivo esperado debe estar en una ruta similar a:
 
 ```text
-TiempoUbicacionApp\bin\Release\net10.0-android\publish\com.tubkala.tiempoubicacionapp-Signed.aab
+TiempoUbicacionApp\bin\Release\net11.0-android\publish\com.tubkala.tiempoubicacionapp-Signed.aab
 ```
 
 Comprueba la fecha de modificación para no subir accidentalmente un archivo antiguo de otra carpeta, por ejemplo `GooglePlayAssets`.
@@ -156,7 +156,7 @@ No subas ese AAB. Repite la limpieza y la publicación con la clave `upload-key.
 1. Entra en la ficha de la aplicación `com.tubkala.tiempoubicacionapp`.
 2. Selecciona la pista correspondiente: prueba interna, prueba cerrada, prueba abierta o producción.
 3. Crea una versión nueva.
-4. Sube el AAB recién generado desde `bin\Release\net10.0-android\publish`.
+4. Sube el AAB recién generado desde `bin\Release\net11.0-android\publish`.
 5. Espera al análisis y revisa los posibles errores.
 6. Confirma que el código de versión mostrado es el nuevo.
 7. Completa las notas de la versión y finaliza o guarda el lanzamiento según corresponda.
@@ -184,7 +184,7 @@ Si existe y el proyecto usa ofuscación, comprime y sube ese archivo como archiv
 Busca archivos de símbolos generados:
 
 ```powershell
-Get-ChildItem .\TiempoUbicacionApp\bin\Release\net10.0-android -Recurse `
+Get-ChildItem .\TiempoUbicacionApp\bin\Release\net11.0-android -Recurse `
   -Include *symbols*.zip,*.symbols.zip
 ```
 

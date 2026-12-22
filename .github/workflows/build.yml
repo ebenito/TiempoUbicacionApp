@@ -14,10 +14,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup .NET 10
+      - name: Setup .NET 11
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       - name: Install MAUI workload
         run: dotnet workload install maui
@@ -27,9 +27,9 @@ jobs:
         run: dotnet restore TiempoUbicacionApp/TiempoUbicacionApp.csproj
 
       - name: Build Android
-        run: dotnet build TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net10.0-android --configuration Release --no-restore
+        run: dotnet build TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net11.0-android --configuration Release --no-restore
 
       # Sin --no-restore: en Release el destino Windows (MSIX) fija RuntimeIdentifier win-x64
       # y necesita restaurar el runtime pack correspondiente (NETSDK1112 si se omite)
       - name: Build Windows
-        run: dotnet build TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net10.0-windows10.0.26100.0 --configuration Release
+        run: dotnet build TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net11.0-windows10.0.26100.0 --configuration Release

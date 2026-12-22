@@ -25,5 +25,5 @@ Imágenes mínimas:
 • Capturas: al menos 2; 1080 x 1920 recomendada
 
 Comandos Android:
-dotnet build TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net10.0-android -c Release
-dotnet publish TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net10.0-android -c Release
+dotnet build TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net11.0-android -c Release
+dotnet publish TiempoUbicacionApp/TiempoUbicacionApp.csproj -f net11.0-android -c Release
